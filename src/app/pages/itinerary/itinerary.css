@@ -1,0 +1,138 @@
+
+.itinerary-container {
+  max-width: 1400px;
+  margin: 30px auto;
+  padding: 20px;
+}
+h1 {
+  color: #002b57;
+  margin-bottom: 25px;
+}
+
+.trip-information {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+  margin-bottom: 25px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+}
+.trip-field {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 180px;
+}
+label {
+  color: #002b57;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+input,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 14px;
+}
+textarea {
+  min-height: 42px;
+  resize: vertical;
+}
+input:focus,
+textarea:focus {
+  outline: 2px solid #002b57;
+  outline-offset: 1px;
+}
+
+.itinerary-day {
+  margin-bottom: 18px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+summary {
+  background-color: #002b57;
+  color: white;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.day-content {
+  padding: 20px;
+  background-color: white;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+}
+th {
+  background-color: #f1f1f1;
+  color: #002b57;
+  text-align: left;
+  padding: 12px;
+}
+td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  vertical-align: middle;
+}
+
+button {
+  border: none;
+  border-radius: 5px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+}
+.add-button {
+  background-color: #002b57;
+  color: white;
+}
+.add-button:hover {
+  background-color: #004080;
+}
+.delete-button {
+  background-color: #ed2327;
+  color: white;
+}
+.delete-button:hover {
+  background-color: #c91c20;
+}
+
+.empty-message {
+  color: #666;
+  font-style: italic;
+  margin: 15px 0;
+}
+.error-message {
+  color: #c91c20;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .itinerary-container {
+    padding: 10px;
+  }
+  .trip-information {
+    flex-direction: column;
+  }
+  .day-content {
+    padding: 10px;
+  }
+  summary {
+    font-size: 16px;
+  }
+}
