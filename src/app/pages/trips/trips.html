@@ -1,1 +1,39 @@
-<p>trips works!</p>
+<section class="trips-page">
+  <div class="trips-header">
+    <div>
+      <p class="eyebrow">MapleTravel</p>
+      <h1>My Trips</h1>
+    </div>
+  </div>
+
+  <div class="trip-grid">
+    @for (trip of trips; track trip.id) {
+      <article class="trip-card">
+        <div class="trip-card-header">
+          <span class="status" [class.completed]="trip.status === 'Completed'"
+            [class.upcoming]="trip.status === 'Upcoming'">
+            {{ trip.status }}
+          </span>
+        </div>
+
+        <h2>{{ trip.name }}</h2>
+        <p class="destination">{{ trip.destination }}, {{ trip.province }}</p>
+
+        <dl>
+          <div>
+            <dt>Dates</dt>
+            <dd>{{ trip.startDate | date:'MMM d' }} - {{ trip.endDate | date:'MMM d, y' }}</dd>
+          </div>
+          <div>
+            <dt>Travellers</dt>
+            <dd>{{ trip.travellers }}</dd>
+          </div>
+          <div>
+            <dt>Budget</dt>
+            <dd>{{ trip.budget | currency:'CAD':'symbol':'1.0-0' }}</dd>
+          </div>
+        </dl>
+      </article>
+    }
+  </div>
+</section>
