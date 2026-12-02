@@ -1,1 +1,122 @@
-<p>budget works!</p>
+<div id="budget" class="budget-container">
+
+  <div class="toolbar">
+
+    <h1>{{ title }}: {{ destination }}</h1>
+
+    <input type="text" [(ngModel)]="destination" (ngModelChange)="saveBudget()" placeholder="Enter travel destination">
+
+  </div>
+
+  <!-- Total Trip Budget -->
+
+  <div class="budget-input">
+
+    <label for="totalBudget">Total Trip Budget (CAD)</label>
+    <input id="totalBudget" type="number" min="0" step="0.01" [(ngModel)]="mybudget.totalBudget"
+      (ngModelChange)="calculateTotals()">
+
+  </div>
+
+  <!-- Budget Summary -->
+
+  <div class="budget-summary">
+
+    <div class="budget-card">
+      <h3>Total Budget</h3>
+      <p>{{ mybudget.totalBudget | currency:'CAD' }}</p>
+    </div>
+
+    <div class="budget-card">
+      <h3>Estimated Expenses</h3>
+      <p>{{ totalEstimated | currency:'CAD' }}</p>
+    </div>
+
+    <div class="budget-card">
+      <h3>Actual Expenses</h3>
+      <p>{{ totalActual | currency:'CAD' }}</p>
+    </div>
+
+    <div class="budget-card">
+      <h3>Projected Remaining</h3>
+      <p [class.positive-balance]="projectedRemaining >= 0" [class.negative-balance]="projectedRemaining < 0">
+        {{ projectedRemaining | currency:'CAD' }}
+      </p>
+    </div>
+
+    <div class="budget-card">
+      <h3>Actual Remaining</h3>
+      <p [class.positive-balance]="remainingBudget >= 0" [class.negative-balance]="remainingBudget < 0">
+        {{ remainingBudget | currency:'CAD' }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Expense Categories -->
+
+  @for (category of expenseCategories; track category.categoryID) {
+  <details class="expense-section">
+    <summary class="category-header">
+      {{ category.categoryName }}
+    </summary>
+    <div class="category-content">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Expense Type</th>
+              <th scope="col">Estimated Cost</th>
+              <th scope="col">Actual Cost</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            @for (expense of getExpenses(category.categoryID);
+            track expense.expenseID) {
+            <tr>
+              <td>
+                <input type="text" [(ngModel)]="expense.expenseType" (ngModelChange)="saveBudget()" aria-label="Expense type"
+                  placeholder="Enter expense type">
+              </td>
+              <td>
+                <input type="number" min="0" step="0.01" [(ngModel)]="expense.estimatedCost"
+                  (ngModelChange)="calculateTotals()" aria-label="Estimated cost">
+              </td>
+              <td>
+                <input type="number" min="0" step="0.01" [(ngModel)]="expense.actualCost"
+                  (ngModelChange)="calculateTotals()" aria-label="Actual cost">
+              </td>
+              <td>
+                <button type="button" class="btn btn-danger btn-sm" (click)="deleteExpense(expense.expenseID ?? 0)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+            }
+
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Subtotal</th>
+              <td>
+                {{ getEstimatedSubtotal(category.categoryID)
+                | currency:'CAD' }}
+              </td>
+              <td>
+                {{ getActualSubtotal(category.categoryID)
+                | currency:'CAD' }}
+              </td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <button type="button" class="add-expense" (click)="addExpense(category.categoryID)">
+        + Add Expense
+      </button>
+    </div>
+  </details>
+  }
+</div>
