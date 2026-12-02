@@ -18,4 +18,13 @@ describe('Trips', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should display sample trips', () => {
+    expect(component.trips.length).toBe(3);
+    expect(component.trips[0].destination).toBe('Banff');
+
+    fixture.detectChanges();
+    const tripCards = fixture.nativeElement.querySelectorAll('.trip-card');
+    expect(tripCards.length).toBe(3);
+  });
 });
