@@ -29,6 +29,10 @@ p {
   margin-top: 0;
 }
 
+.card[routerLink] {
+  cursor: pointer;
+}
+
 @media (max-width: 600px) {
   .dashboard {
     grid-template-columns: 1fr;
