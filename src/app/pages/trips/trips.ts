@@ -1,4 +1,6 @@
+
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 export interface Trip {
@@ -14,7 +16,7 @@ export interface Trip {
 }
 
 @Component({
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   selector: 'app-trips',
   styleUrl: './trips.css',
   templateUrl: './trips.html',
@@ -26,8 +28,8 @@ export class Trips {
       name: 'Rocky Mountain Adventure',
       destination: 'Banff',
       province: 'Alberta',
-      startDate: '2026-06-12',
-      endDate: '2026-06-18',
+      startDate: '2027-06-12',
+      endDate: '2027-06-18',
       travellers: 4,
       budget: 3200,
       status: 'Upcoming',
@@ -37,8 +39,8 @@ export class Trips {
       name: 'East Coast Escape',
       destination: 'Halifax',
       province: 'Nova Scotia',
-      startDate: '2026-08-03',
-      endDate: '2026-08-10',
+      startDate: '2027-08-03',
+      endDate: '2027-08-10',
       travellers: 2,
       budget: 2100,
       status: 'Upcoming',

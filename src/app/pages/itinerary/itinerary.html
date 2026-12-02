@@ -1,1 +1,125 @@
-<p>itinerary works!</p>
+
+<div class="itinerary-container">
+  <h1>{{ title }}</h1>
+
+  <div class="trip-information">
+    <div class="trip-field">
+      <label>Destination</label>
+      <input
+        type="text"
+        [(ngModel)]="myitinerary.destination"
+        (ngModelChange)="saveItinerary()"
+        placeholder="Enter destination">
+    </div>
+    <div class="trip-field">
+      <label>Start Date</label>
+      <input
+        type="date"
+        [(ngModel)]="myitinerary.startDate"
+        (ngModelChange)="generateItineraryDays()">
+    </div>
+    <div class="trip-field">
+      <label>End Date</label>
+      <input
+        type="date"
+        [(ngModel)]="myitinerary.endDate"
+        (ngModelChange)="generateItineraryDays()">
+    </div>
+  </div>
+
+  @if (myitinerary.startDate &&
+       myitinerary.endDate &&
+       myitinerary.endDate < myitinerary.startDate) {
+    <p class="error-message">
+      End date cannot be before the start date.
+    </p>
+  }
+  @if (itineraryDays.length === 0) {
+    <p class="empty-message">
+      Select your travel dates to begin planning your itinerary.
+    </p>
+  }
+
+  @for (day of itineraryDays; track day.itineraryDayID) {
+    <details class="itinerary-day">
+      <summary>
+        {{ day.dayName }} —
+        {{ day.date | date:'EEEE, MMMM d, yyyy':'UTC' }}
+      </summary>
+      <div class="day-content">
+        @if (getActivities(day.itineraryDayID).length === 0) {
+          <p class="empty-message">
+            No activities scheduled for this day.
+          </p>
+        }
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Activity</th>
+                <th>Location</th>
+                <th>Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (activity of getActivities(day.itineraryDayID);
+                    track activity.activityID) {
+                <tr>
+                  <td>
+                    <input
+                      type="time"
+                      [(ngModel)]="activity.startTime"
+                      (ngModelChange)="saveItinerary()">
+                  </td>
+                  <td>
+                    <input
+                      type="time"
+                      [(ngModel)]="activity.endTime"
+                      (ngModelChange)="saveItinerary()">
+                  </td>
+                  <td>
+                    <input
+                      type="text"
+                      [(ngModel)]="activity.activityName"
+                      (ngModelChange)="saveItinerary()"
+                      placeholder="Activity">
+                  </td>
+                  <td>
+                    <input
+                      type="text"
+                      [(ngModel)]="activity.location"
+                      (ngModelChange)="saveItinerary()"
+                      placeholder="Location">
+                  </td>
+                  <td>
+                    <textarea
+                      [(ngModel)]="activity.notes"
+                      (ngModelChange)="saveItinerary()"
+                      placeholder="Optional notes">
+                    </textarea>
+                  </td>
+                  <td>
+                    <button
+                      class="delete-button"
+                      (click)="deleteActivity(activity.activityID!)">
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <button
+          class="add-button"
+          (click)="addActivity(day.itineraryDayID)">
+          + Add Activity
+        </button>
+      </div>
+    </details>
+  }
+</div>
