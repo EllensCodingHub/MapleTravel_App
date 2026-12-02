@@ -1,3 +1,4 @@
+
 <section class="trips-page">
   <div class="trips-header">
     <div>
@@ -33,6 +34,17 @@
             <dd>{{ trip.budget | currency:'CAD':'symbol':'1.0-0' }}</dd>
           </div>
         </dl>
+        <button
+          class="itinerary-button"
+          routerLink="/itinerary"
+          [queryParams]="{
+            id: trip.id,
+            destination: trip.destination,
+            startDate: trip.startDate,
+            endDate: trip.endDate
+          }">
+          View Itinerary
+        </button>
       </article>
     }
   </div>

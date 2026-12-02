@@ -96,3 +96,18 @@ dd {
   color: #002b57;
   text-align: right;
 }
+
+.itinerary-button {
+  background-color: #002b57;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 16px 16px;
+  margin-top: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.itinerary-button:hover {
+  background-color: #004080;
+}
