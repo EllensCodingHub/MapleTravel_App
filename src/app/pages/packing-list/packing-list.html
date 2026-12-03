@@ -1,1 +1,74 @@
-<p>packing-list works!</p>
+<section class="packing-container">
+
+  <h1>🧳 Packing List</h1>
+  <p>Get ready for your Canadian adventure!</p>
+
+  <div class="progress-card">
+    <h3>Packing Progress</h3>
+
+    <p>{{ packedCount }} of {{ items.length }} items packed</p>
+
+    <div class="progress-bar">
+      <div class="progress-fill"
+           [style.width.%]="progress">
+      </div>
+    </div>
+
+    <strong>{{ progress }}% Complete</strong>
+  </div>
+
+  <form class="add-form" (ngSubmit)="addItem()">
+
+    <input
+      type="text"
+      name="newItem"
+      [(ngModel)]="newItem"
+      placeholder="Enter an item to pack"
+      aria-label="Item to pack"
+      required
+    >
+
+    <select name="category"
+            aria-label="Category"
+            [(ngModel)]="category">
+
+      @for (cat of categories; track cat) {
+        <option [value]="cat">{{ cat }}</option>
+      }
+
+    </select>
+
+    <button type="submit">+ Add Item</button>
+
+  </form>
+
+  <h2>My Packing Checklist</h2>
+
+  @for (item of items; track item.id) {
+
+    <div class="packing-item"
+         [class.packed]="item.packed">
+
+      <input type="checkbox"
+             [checked]="item.packed"
+             [attr.aria-label]="'Pack ' + item.name"
+             (change)="toggleItem(item)">
+
+      <div class="item-details">
+        <strong>{{ item.name }}</strong>
+        <span>{{ item.category }}</span>
+      </div>
+
+      <button class="delete-btn"
+              type="button"
+              (click)="deleteItem(item.id)">
+        Delete
+      </button>
+
+    </div>
+
+  } @empty {
+    <p>Your packing list is empty. Add an item above.</p>
+  }
+
+</section>

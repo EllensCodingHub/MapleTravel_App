@@ -1,0 +1,143 @@
+.packing-container {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+h1 {
+  color: #a51d2d;
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+h2 {
+  color: #a51d2d;
+  margin-top: 30px;
+}
+
+.progress-card {
+  background: white;
+  padding: 22px;
+  margin: 25px 0;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px #00000015;
+}
+
+.progress-card h3 {
+  color: #a51d2d;
+  margin-top: 0;
+}
+
+.progress-bar {
+  height: 18px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #a51d2d;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.add-form input,
+.add-form select {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.add-form input {
+  flex: 1;
+  min-width: 180px;
+}
+
+button {
+  background: #a51d2d;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #801525;
+}
+
+.packing-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border-left: 4px solid #a51d2d;
+  box-shadow: 0 2px 6px #00000010;
+}
+
+.packing-item input {
+  width: 22px;
+  height: 22px;
+  accent-color: #a51d2d;
+  cursor: pointer;
+}
+
+.item-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.item-details span {
+  color: #777;
+  font-size: 13px;
+}
+
+.packed {
+  background: #edf7ed;
+  border-left-color: #388e3c;
+}
+
+.packed .item-details strong {
+  text-decoration: line-through;
+  color: #777;
+}
+
+.delete-btn {
+  background: #fce8e8;
+  color: #a51d2d;
+}
+
+.delete-btn:hover {
+  background: #a51d2d;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .add-form {
+    flex-direction: column;
+  }
+
+  .packing-container {
+    padding: 15px;
+  }
+}
